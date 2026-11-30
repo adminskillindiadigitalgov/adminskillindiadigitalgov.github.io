@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate Details</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #333;
+    background: #fff;
+}
+
+.topbar {
+    background: #f2f2f2;
+    border-bottom: 4px solid #2782b8;
+    padding: 12px 25px;
+    text-align: right;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 18px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.header img {
+    max-width: 30%;
+    height: 85px;
+    object-fit: contain;
+}
+
+nav {
+    background: #e76f20;
+    padding: 16px 30px;
+    color: white;
+}
+
+main {
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.verified {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #287ac0;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.verified span {
+    display: block;
+    font-size: 55px;
+}
+
+h2 {
+    font-size: 23px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+}
+
+.details {
+    margin: 25px 0;
+}
+
+.detail {
+    padding: 13px 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.detail strong {
+    width: 230px;
+}
+
+.notice {
+    margin-top: 25px;
+    color: #666;
+    font-size: 12px;
+}
+
+footer {
+    background: #f3f3f3;
+    padding: 25px;
+    text-align: center;
+    color: #555;
+}
+
+.error {
+    padding: 20px;
+    color: #a22;
+    background: #fff0f0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    Technical Support &nbsp; | &nbsp; LOGIN &nbsp; | &nbsp; Register
+</div>
+
+<header class="header">
+    <img src="../left-logo.png" alt="Left Logo">
+    <img src="../skill-india-logo.png" alt="Skill India Logo">
+    <img src="../right-logo.png" alt="Right Logo">
+</header>
+
+<nav>HOME</nav>
+
+<main>
+    <div class="verified">
+        <span>✓</span>
+        Certificate Details
+    </div>
+
+    <h2>Candidate Certificate Information</h2>
+
+    <div id="details" class="details">
+        Loading certificate details...
+    </div>
+
+    <p class="notice">
+        These details are displayed from the information supplied
+        in the URL. This page does not independently authenticate
+        the certificate or its issuing authority.
+    </p>
+</main>
+
+<footer>
+    Certificate Information
+</footer>
+
+<script>
+(function () {
+    const container = document.getElementById("details");
+    const params = new URLSearchParams(window.location.search);
+    const content = params.get("content");
+
+    if (!content) {
+        container.innerHTML =
+            '<div class="error">No certificate information was provided in the URL.</div>';
+        return;
+    }
+
+    try {
+        // Decode Base64 as UTF-8
+        const binary = atob(content);
+        const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+        const decoded = new TextDecoder().decode(bytes);
+
+        // Extract fields separated by &&
+        const fields = decoded
+            .replace(/^<|>$/g, "")
+            .split("&&");
+
+        container.innerHTML = "";
+
+        fields.forEach(field => {
+            const separator = field.indexOf(" = ");
+
+            if (separator === -1) return;
+
+            const label = field.substring(0, separator).trim();
+            const value = field.substring(separator + 3).trim();
+
+            const row = document.createElement("div");
+            row.className = "detail";
+
+            const strong = document.createElement("strong");
+            strong.textContent = label;
+
+            const span = document.createElement("span");
+            span.textContent = value;
+
+            row.appendChild(strong);
+            row.appendChild(span);
+            container.appendChild(row);
+        });
+
+        if (!container.children.length) {
+            throw new Error("No certificate fields found.");
+        }
+
+    } catch (error) {
+        container.innerHTML =
+            '<div class="error">Unable to read the certificate information. Please check the QR link.</div>';
+    }
+})();
+</script>
+
+</body>
+</html>
