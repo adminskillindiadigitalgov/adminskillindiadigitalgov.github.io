@@ -473,7 +473,7 @@ footer h3 {
 
         <div class="brand-left">
 
-            <img src="left-logo.png"
+            <img src="../left-logo.png"
                  alt="Left Logo">
 
         </div>
@@ -481,7 +481,7 @@ footer h3 {
 
         <div class="brand-center">
 
-            <img src="skill-india-logo.png"
+            <img src="../skill-india-logo.png"
                  alt="Skill India Logo">
 
         </div>
@@ -489,7 +489,7 @@ footer h3 {
 
         <div class="brand-right">
 
-            <img src="right-logo.png"
+            <img src="../right-logo.png"
                  alt="Right Logo">
 
         </div>
@@ -508,6 +508,9 @@ footer h3 {
 
 </div>
 
+<div style="padding:10px 16px;text-align:center;background:#fff7e6;color:#704b00;border-bottom:1px solid #ead8aa;font-size:13px;">
+    Independent certificate-information page. Details supplied in the URL are displayed for reference and are not independently authenticated by this website.
+</div>
 
 
 <!-- =================================
@@ -523,11 +526,7 @@ footer h3 {
 
         <div class="verified">
 
-            <img id="badge"
-                 src="ver.png"
-                 alt="Verified">
-
-            <span>Verified</span>
+            <span>Certificate Information</span>
 
         </div>
 
@@ -632,7 +631,7 @@ footer h3 {
                target="_blank"
                rel="noopener noreferrer">
 
-                <img src="facebook.png"
+                <img src="../facebook.png"
                      alt="Facebook">
 
                 Facebook
@@ -644,7 +643,7 @@ footer h3 {
                target="_blank"
                rel="noopener noreferrer">
 
-                <img src="twitter.png"
+                <img src="../twitter.png"
                      alt="Twitter">
 
                 Twitter
@@ -664,7 +663,7 @@ footer h3 {
 
             <a class="store" href="#">
 
-                <img src="google.png"
+                <img src="../google.png"
                      alt="Get it on Google Play">
 
             </a>
@@ -675,7 +674,7 @@ footer h3 {
 
             <a class="store" href="#">
 
-                <img src="google.png"
+                <img src="../google.png"
                      alt="Get it on Google Play">
 
             </a>
@@ -686,7 +685,7 @@ footer h3 {
 
             <a class="store" href="#">
 
-                <img src="google.png"
+                <img src="../google.png"
                      alt="Get it on Google Play">
 
             </a>
@@ -704,7 +703,7 @@ footer h3 {
             <!-- NSDC LOGO -->
 
             <img
-                src="NSDC.png"
+                src="../NSDC.png"
                 alt="NSDC Logo"
                 class="nsdc-logo"
             >
@@ -713,7 +712,7 @@ footer h3 {
             <!-- NATIONAL CAREER SERVICE LOGO -->
 
             <img
-                src="NCS.png"
+                src="../NCS.png"
                 alt="National Career Service Logo"
                 class="ncs-logo"
             >
@@ -782,6 +781,69 @@ footer h3 {
 
 </script>
 
+
+
+<!-- QR CONTENT READER: updates candidate fields when ?content= is present -->
+<script>
+(function () {
+    const params = new URLSearchParams(window.location.search);
+    const encodedContent = params.get("content");
+
+    // If no QR content is supplied, retain the original sample details.
+    if (!encodedContent) return;
+
+    const detailsSection = document.querySelector(".details");
+    if (!detailsSection) return;
+
+    try {
+        // Decode Base64 safely as UTF-8.
+        const binary = atob(encodedContent);
+        const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+        const decodedText = new TextDecoder("utf-8").decode(bytes);
+
+        // The QR payload uses && between fields and " = " between label/value.
+        const cleanedText = decodedText.trim().replace(/^<|>$/g, "");
+        const fields = cleanedText.split("&&");
+
+        // Keep the original verified badge, but replace the fixed candidate rows.
+        const badge = detailsSection.querySelector(".verified");
+        detailsSection.innerHTML = "";
+        if (badge) detailsSection.appendChild(badge);
+
+        let displayedCount = 0;
+
+        fields.forEach(field => {
+            const separator = field.indexOf(" = ");
+            if (separator === -1) return;
+
+            let label = field.slice(0, separator).trim();
+            const value = field.slice(separator + 3).trim();
+            if (!label || !value) return;
+
+            // Normalize a few labels used in the supplied QR payload.
+            if (label.toLowerCase() === "valid till date") label = "Valid Upto";
+            if (label.toLowerCase() === "document") label = "Document ID";
+            if (label.toLowerCase() === "candidate/applicant type") label = "Type";
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = label + " : " + value;
+            detailsSection.appendChild(paragraph);
+            displayedCount++;
+        });
+
+        if (displayedCount === 0) {
+            throw new Error("No readable certificate fields were found.");
+        }
+    } catch (error) {
+        const message = document.createElement("p");
+        message.textContent =
+            "Unable to read the certificate information. Please check that the QR content is valid Base64 data.";
+        message.style.color = "#b00020";
+        detailsSection.appendChild(message);
+        console.error(error);
+    }
+})();
+</script>
 
 </body>
 </html>
