@@ -26,17 +26,16 @@
     --bar: #f2f2f2;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --ink: #e8e8e8;
-        --muted: #b5b5b5;
-        --bg: #161616;
-        --bar: #222;
-    }
-}
-
 * {
     box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -51,7 +50,9 @@ body {
     font-size: 14px;
     color: var(--ink);
     background: var(--bg);
-    overflow-x: clip;
+    overflow-x: hidden; /* Broad support, including Safari */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 a {
@@ -360,6 +361,24 @@ footer h3 {
    RESPONSIVE DESIGN
 ================================= */
 
+@media (max-width: 900px) {
+    .brandband {
+        grid-template-columns: minmax(0, 1fr) 140px minmax(0, 1fr);
+        gap: 12px;
+        padding-left: 3vw;
+        padding-right: 3vw;
+    }
+    .brand-left img,
+    .brand-right img {
+        width:  min(100%, 220px);
+        height: 72px;
+    }
+    .brand-center img {
+        width: 120px;
+        height: 72px;
+    }
+}
+
 @media (max-width: 1200px) {
 
     .foot-grid {
@@ -440,6 +459,200 @@ footer h3 {
 
 }
 
+
+/* =================================
+   MOBILE LAYOUT – MATCHES THE REFERENCE
+================================= */
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    padding: 9px;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+}
+.menu-toggle span {
+    display: block;
+    height: 2px;
+    width: 22px;
+    margin: 5px auto;
+    background: #555;
+    border-radius: 2px;
+}
+@media (max-width: 760px) {
+    :root {
+        --ink: #333;
+        --muted: #555;
+        --bg: #fff;
+        --bar: #fff;
+    }
+    body { background: #fff; color: #333; }
+    .site-header { position: relative; background: #fff; }
+    .topbar {
+        min-height: 15px;
+        font-size: 9px;
+        border-bottom: 2px solid transparent;
+    }
+    .topbar a { padding: 3px 5px; }
+    .topbar .login { padding: 3px 7px; }
+    .brandband {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 48px;
+        height: 48px;
+        padding: 3px 14px;
+        gap: 8px;
+        text-align: left;
+        background: #fff;
+    }
+    .brand-left, .brand-right { display: none; }
+    .brand-center {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        flex: 1;
+    }
+    .brand-center img {
+        width: 82px;
+        height: 42px;
+        object-fit: contain;
+        object-position: left center;
+    }
+    .menu-toggle {
+        display: block;
+        flex: 0 0 42px;
+    }
+    nav {
+        display: none;
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,.12);
+    }
+    nav.is-open { display: block; }
+    nav a {
+        display: block;
+        padding: 12px 18px;
+        color: #333;
+        font-size: 13px;
+        border-top: 1px solid #eee;
+    }
+    main {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 48px 14px 36px;
+    }
+    .details {
+        display: grid;
+        grid-template-columns: 82px minmax(0, 1fr);
+        column-gap: 16px;
+        align-items: start;
+        margin: 0;
+        width: 100%;
+    }
+    .verified {
+        grid-column: 1;
+        grid-row: 1;
+        width: 82px;
+        margin: 0;
+        align-items: center;
+    }
+    .verified img {
+        width: 54px;
+        height: 54px;
+    }
+    .verified span {
+        margin-top: 7px;
+        font-size: 11px;
+        text-align: center;
+    }
+    .details p {
+        grid-column: 2;
+        margin: 0 0 13px;
+        font-size: 11px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+    }
+    footer {
+        padding: 30px 14px 28px;
+        background: #fff;
+    }
+    .foot-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+        width: 100%;
+    }
+    footer h3 {
+        font-size: 13px;
+        margin: 0 0 10px;
+    }
+    .links {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+    .links a {
+        white-space: normal;
+        font-size: 11px;
+        line-height: 1.5;
+        margin-bottom: 7px;
+    }
+    .social a {
+        font-size: 11px;
+        margin-bottom: 18px;
+    }
+    .social img { width: 18px; height: 18px; }
+    .apps { width: 100%; }
+    .apps h4 {
+        white-space: normal;
+        font-size: 10px;
+        line-height: 1.4;
+        margin: 0 0 8px;
+    }
+    .apps .store { margin: 0 0 16px; }
+    .apps .store img {
+        width: 120px;
+        max-width: 100%;
+    }
+    .footer-logos {
+        width: 100%;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 22px;
+        padding-top: 0;
+    }
+    .footer-logos .nsdc-logo {
+        width: 80px;
+        height: 65px;
+    }
+    .footer-logos .ncs-logo {
+        width: 75px;
+        height: 55px;
+    }
+    .bottom-bar { height: 18px; }
+}
+@media (max-width: 380px) {
+    main { padding-left: 10px; padding-right: 10px; }
+    .details { grid-template-columns: 72px minmax(0, 1fr); column-gap: 10px; }
+    .verified { width: 72px; }
+    .details p { font-size: 10px; }
+}
+
+/* Wide desktop screens: keep content centered and readable. */
+@media (min-width: 1400px) {
+    main { max-width: 1200px; }
+    .foot-grid { max-width: 1200px; }
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
 </style>
 </head>
 
@@ -487,6 +700,11 @@ footer h3 {
         </div>
 
 
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu"
+                aria-expanded="false" aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+
         <div class="brand-right">
 
             <img src="../right-logo.png"
@@ -499,7 +717,7 @@ footer h3 {
 
     <!-- NAVIGATION -->
 
-    <nav aria-label="Main">
+    <nav id="main-navigation" aria-label="Main">
 
         <a href="#">Home</a>
 
@@ -520,8 +738,8 @@ footer h3 {
         <!-- VERIFIED BADGE -->
 
         <div class="verified">
-          <img src="../ver.png" alt="Certificate information">
-          <span>Certificate Information</span>
+          <img id="badge" src="../ver.png" alt="Verified certificate badge">
+          <span>Verified</span>
          </div>
 
         <!-- CANDIDATE INFORMATION -->
@@ -835,6 +1053,21 @@ footer h3 {
         detailsSection.appendChild(message);
         console.error(error);
     }
+})();
+</script>
+
+
+<script>
+(function () {
+    const button = document.querySelector(".menu-toggle");
+    const navigation = document.getElementById("main-navigation");
+    if (!button || !navigation) return;
+
+    button.addEventListener("click", function () {
+        const isOpen = navigation.classList.toggle("is-open");
+        button.setAttribute("aria-expanded", String(isOpen));
+        button.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    });
 })();
 </script>
 
