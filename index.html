@@ -5,11 +5,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="color-scheme" content="light">
 <title>Certificate Details | Your Institute</title>
 
 <style>
+/* FORCE LIGHT THEME ON ALL DEVICES */
 
+:root {
+    color-scheme: only light !important;
+    supported-color-schemes: light;
+}
+
+html {
+    color-scheme: only light !important;
+    background: #ffffff !important;
+}
+
+body {
+    background-color: #ffffff !important;
+    color: #222222 !important;
+    color-scheme: only light !important;
+}
 /* =================================
    GLOBAL STYLES
 ================================= */
@@ -619,7 +635,24 @@ img {
     }
 }
 
+@media (prefers-color-scheme: dark) {
+    html,
+    body {
+        background: #ffffff !important;
+        color: #222222 !important;
+    }
 
+    header,
+    main,
+    footer,
+    section,
+    .brandband,
+    .topbar,
+    .foot-grid {
+        background-color: #ffffff !important;
+        color: #222222 !important;
+    }
+}
 </style>
 </head>
 
